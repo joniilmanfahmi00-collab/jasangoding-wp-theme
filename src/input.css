@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+    --font-sans: 'Space Grotesk', system-ui, sans-serif;
+}
+
+/* Scroll Lemes */
+html { scroll-behavior: smooth; }
+
+/* Nyumputkeun elemen Alpine sateuacan beres loading */
+[x-cloak] { 
+    display: none !important; 
+}
+
+/* =========================================
+   Gaya Téma JasaNgoding (Pindahan ti functions.php)
+   ========================================= */
+
+/* Gaya khusus kanggo eusi artikel Gutenberg / Editor WP */
+.wp-content-article h1, .wp-content-article h2, .wp-content-article h3 {
+    @apply text-white font-bold mt-8 mb-4;
+}
+.wp-content-article h2 { @apply text-3xl; }
+.wp-content-article h3 { @apply text-2xl text-cyan-400; }
+.wp-content-article p { @apply mb-6; }
+.wp-content-article a { @apply text-cyan-400 underline hover:text-cyan-300; }
+.wp-content-article ul { @apply list-disc list-inside mb-6 ml-4; }
+.wp-content-article ol { @apply list-decimal list-inside mb-6 ml-4; }
+.wp-content-article blockquote { @apply border-l-4 border-cyan-500 pl-4 py-2 italic bg-slate-800/50 rounded-r-lg mb-6; }
+.wp-content-article img { @apply rounded-xl my-8 border border-slate-700; }
+
+/* Gaya Custom kanggo List Komentar WP */
+.comment-list .comment { @apply mb-8 pb-8 border-b border-slate-800/50; }
+.comment-list .comment-body { @apply flex flex-col sm:flex-row gap-4 md:gap-6; }
+.comment-list .comment-author { @apply flex items-center gap-4 sm:block; }
+.comment-list .comment-author img { @apply rounded-full border-2 border-slate-700/50 p-1 shadow-lg w-12 h-12 sm:w-16 sm:h-16; }
+.comment-list .comment-meta { @apply text-xs text-slate-500 mb-3; }
+.comment-list .comment-meta a { @apply hover:text-cyan-400 transition-colors; }
+.comment-list .fn { @apply font-bold text-white text-lg not-italic; }
+.comment-list .fn a { @apply hover:text-cyan-400 transition-colors; }
+.comment-list .says { @apply hidden; }
+.comment-list .comment-content { @apply text-slate-300 leading-relaxed text-sm md:text-base; }
+.comment-list .comment-content p { @apply mb-4; }
+.comment-list .reply a { @apply inline-flex items-center gap-1 mt-2 px-4 py-1.5 bg-slate-800/80 hover:bg-cyan-500 border border-slate-700 text-xs font-bold text-cyan-400 hover:text-slate-900 rounded-full transition-all; }
+.comment-list .children { @apply ml-8 sm:ml-16 mt-8 border-l-2 border-slate-800 pl-4 sm:pl-8; }
+
+/* Tambahkeun ieu kanggé ngatur standar block code */
+.wp-content-article pre {
+    position: relative;
+    background-color: #0d1117 !important; 
+ /* Ieu sami sareng bg-slate-950 */
+    padding: 1.5rem;
+    border-radius: 1rem;
+    border: 1px solid #1e293b; /* Ieu sami sareng border-slate-800 */
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+}
+
+/* Supados font kodenana langkung rapih */
+.wp-content-article pre code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.9rem;
+    background: transparent !important; /* Hapus background bawaan ti code upami aya */
+    padding: 0 !important;
+}
+
+/* Gaya pikeun tombol Copy */
+.copy-button {
+    @apply absolute top-3 right-3 px-3 py-1 text-[10px] font-bold uppercase tracking-widest bg-slate-800/80 text-cyan-400 rounded-md border border-slate-700 transition-all opacity-0 cursor-pointer z-10;
+}
+
+.wp-content-article pre:hover .copy-button {
+    @apply opacity-100;
+}
+
+.copy-button:hover {
+    @apply bg-cyan-500 text-slate-900;
+}
